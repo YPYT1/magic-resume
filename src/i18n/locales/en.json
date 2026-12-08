@@ -175,6 +175,7 @@
       "resumes": "Resumes",
       "settings": "Settings",
       "templates": "Templates",
+      "assistant": "AI Assistant",
       "ai": "AI Config"
     },
     "resumes": {
@@ -1272,6 +1273,110 @@
       "close": "Close",
       "cancel": "Cancel",
       "removePhoto": "Remove Photo"
+    }
+  },
+  "assistant": {
+    "title": "AI Resume Assistant",
+    "resume": {
+      "select": "Choose a resume",
+      "untitled": "Untitled resume",
+      "updated": "Updated",
+      "current": "Current resume: {title}",
+      "none": "No resume selected",
+      "empty": "No local resumes yet. Create or import one under Resumes first.",
+      "switch": "Switch resume"
+    },
+    "scope": {
+      "title": "Edit scope",
+      "selfEvaluation": "Summary",
+      "projects": "Projects",
+      "experience": "Work experience",
+      "hint": "Unchecked sections are not sent to the model. Personal details, education and certificates always stay protected.",
+      "required": "Select at least one section to edit."
+    },
+    "chat": {
+      "tab": "Chat",
+      "emptyTitle": "Choose a resume to begin",
+      "emptyHint": "Pick a resume on the left, or type “use the resume named …”. Paste a job description to tailor it.",
+      "placeholder": "Describe the change, for example: make my summary fit this role",
+      "send": "Send",
+      "cancel": "Cancel",
+      "generating": "Generating candidate changes…",
+      "jdToggle": "Attach job description",
+      "jdLabel": "Job description",
+      "jdPlaceholder": "Paste the job description the assistant should tailor to",
+      "jdClear": "Clear JD",
+      "jdAttached": "JD attached",
+      "jdOnly": "(using the pasted job description)",
+      "defaultInstruction": "Tailor the resume to this job description: summary, selected projects and work experience. Keep identity, education and certificates unchanged.",
+      "sendHint": "Enter to send · Shift + Enter for a new line",
+      "newSession": "Clear chat"
+    },
+    "draft": {
+      "title": "Candidate changes",
+      "viewDiff": "View before / after",
+      "before": "Before",
+      "after": "Candidate",
+      "emptyValue": "(empty)",
+      "questions": "Please confirm",
+      "stale": "The resume changed after this draft was generated. Regenerate before applying.",
+      "expired": "This draft expired. Generate a new one.",
+      "applyCurrent": "Apply to current resume",
+      "saveCopy": "Save as copy",
+      "restore": "Restore previous",
+      "discard": "Discard draft",
+      "generated": "Candidate changes are ready.",
+      "invalid": "The model response did not match the current scope. Try again or narrow the scope.",
+      "clarifyTitle": "Target needs confirmation",
+      "unknownTarget": "Unknown section",
+      "copySuffix": "Tailored",
+      "applied": "Applied to the current resume",
+      "copied": "Saved as a tailored copy",
+      "openCopy": "Open copy",
+      "undo": "Undo"
+    },
+    "preview": {
+      "tab": "Preview",
+      "title": "Layout preview",
+      "draft": "Candidate",
+      "original": "Original",
+      "pdf": "Export PDF",
+      "pdfPreview": "Preview PDF",
+      "pdfTitle": "PDF preview",
+      "pdfNote": "This is the real PDF generated from the current layout. Download it once it looks right.",
+      "downloadPdf": "Download PDF",
+      "close": "Close",
+      "note": "The panel shows the HTML layout preview; the PDF is generated separately from the same layout, and JSON and Markdown export this same version.",
+      "exported": "Export complete",
+      "exportFailed": "Export failed. Try again or use another format."
+    },
+    "clarify": {
+      "title": "Several resumes match",
+      "hint": "Choose the one to use."
+    },
+    "message": {
+      "selected": "Selected “{title}”. Describe what to change, or paste a job description.",
+      "ambiguousResume": "Several resumes have similar names. Choose one below.",
+      "noMatch": "No matching resume. Choose one from the list or type the full resume name.",
+      "cancelled": "Generation cancelled.",
+      "clarifyInstruction": "The user confirmed the target “{label}”. Generate the candidate change for that item only."
+    },
+    "error": {
+      "requestFailed": "Generation failed. Please try again.",
+      "configRequired": "Configure and assign a text model under AI Config first.",
+      "authenticationFailed": "Model authentication failed. Check the API key and model settings.",
+      "modelAccessDenied": "This account cannot access the selected model.",
+      "rateLimited": "Too many requests or insufficient quota. Try again later.",
+      "requestTooLarge": "The resume or JD is too long. Narrow the scope.",
+      "modelOrEndpointError": "The model or endpoint is unavailable. Check the AI settings.",
+      "upstreamError": "The model service is temporarily unavailable. Try again later.",
+      "timeout": "Generation timed out. Please try again.",
+      "networkError": "Network request failed. Check your connection and retry.",
+      "invalidOutput": "The model response could not be parsed. Please retry.",
+      "invalidRequest": "The request is incomplete. Choose the resume or narrow the scope again.",
+      "emptyOutput": "The model returned no content. Please retry.",
+      "truncatedOutput": "The model output was truncated. Narrow the scope and retry.",
+      "refused": "The model refused this content. Adjust the instruction and retry."
     }
   },
   "templates": {

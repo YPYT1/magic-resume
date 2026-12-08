@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+
+const IconAssistant = (props: { size?: number; className?: string }) => (
+  <Sparkles size={props.size} className={props.className} />
+);
 import {
   IconResumes,
   IconTemplates,
@@ -53,6 +57,11 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       title: t("sidebar.templates"),
       url: "/app/dashboard/templates",
       icon: IconTemplates,
+    },
+    {
+      title: t("sidebar.assistant"),
+      url: "/app/dashboard/assistant",
+      icon: IconAssistant,
     },
     {
       title: t("sidebar.ai"),

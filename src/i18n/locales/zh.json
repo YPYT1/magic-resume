@@ -176,6 +176,7 @@
       "resumes": "我的简历",
       "settings": "通用设置",
       "templates": "简历模板",
+      "assistant": "AI 简历助手",
       "ai": "AI服务商"
     },
     "resumes": {
@@ -1274,6 +1275,110 @@
       "regenerate": "重新生成",
       "generating": "生成中...",
       "apply": "应用内容"
+    }
+  },
+  "assistant": {
+    "title": "AI 简历助手",
+    "resume": {
+      "select": "选择简历",
+      "untitled": "未命名简历",
+      "updated": "更新于",
+      "current": "当前简历：{title}",
+      "none": "尚未选择简历",
+      "empty": "还没有本地简历。请先在「我的简历」中创建或导入一份。",
+      "switch": "切换简历"
+    },
+    "scope": {
+      "title": "修改范围",
+      "selfEvaluation": "个人优势",
+      "projects": "项目经历",
+      "experience": "工作经历",
+      "hint": "未勾选的栏目不会发送给模型；个人资料、教育经历和证书始终受保护。",
+      "required": "请至少勾选一个要修改的栏目。"
+    },
+    "chat": {
+      "tab": "对话",
+      "emptyTitle": "选择一份简历开始",
+      "emptyHint": "可以点击左侧简历，或直接输入“用张三的简历”。贴入岗位 JD 后，Agent 会定向改写。",
+      "placeholder": "描述你想怎么改，例如：把个人优势写得更适合这个岗位",
+      "send": "发送",
+      "cancel": "取消",
+      "generating": "正在生成候选修改…",
+      "jdToggle": "附上岗位 JD",
+      "jdLabel": "岗位 JD",
+      "jdPlaceholder": "粘贴岗位 JD，Agent 会据此定向优化",
+      "jdClear": "清除 JD",
+      "jdAttached": "已附带 JD",
+      "jdOnly": "（使用已粘贴的岗位 JD）",
+      "defaultInstruction": "按这个岗位 JD 完整优化简历：个人优势、指定的项目经历和工作经历；保留身份、教育和证书信息不变。",
+      "sendHint": "Enter 发送，Shift + Enter 换行",
+      "newSession": "清空对话"
+    },
+    "draft": {
+      "title": "候选修改",
+      "viewDiff": "查看前后对比",
+      "before": "原文",
+      "after": "候选",
+      "emptyValue": "（空）",
+      "questions": "需要你确认",
+      "stale": "简历在草稿生成后被修改，请重新生成后再应用。",
+      "expired": "草稿已过期，请重新生成。",
+      "applyCurrent": "应用到当前简历",
+      "saveCopy": "另存副本",
+      "restore": "恢复上一版",
+      "discard": "丢弃草稿",
+      "generated": "已生成候选修改。",
+      "invalid": "AI 返回的内容不符合当前范围，请重试或缩小修改范围。",
+      "clarifyTitle": "需要确认目标",
+      "unknownTarget": "未知栏目",
+      "copySuffix": "岗位定制",
+      "applied": "已应用到当前简历",
+      "copied": "已另存为岗位副本",
+      "openCopy": "打开副本",
+      "undo": "撤销"
+    },
+    "preview": {
+      "tab": "预览",
+      "title": "排版预览",
+      "draft": "候选版本",
+      "original": "原始版本",
+      "pdf": "导出 PDF",
+      "pdfPreview": "PDF 预览",
+      "pdfTitle": "PDF 预览",
+      "pdfNote": "这是根据当前排版生成的真实 PDF，确认无误后再下载。",
+      "downloadPdf": "下载 PDF",
+      "close": "关闭",
+      "note": "左侧为 HTML 排版预览；PDF 会按同一排版单独生成，JSON 与 Markdown 也对应当前版本。",
+      "exported": "导出完成",
+      "exportFailed": "导出失败，请重试或改用其他格式"
+    },
+    "clarify": {
+      "title": "找到多份匹配的简历",
+      "hint": "请选择要使用的一份。"
+    },
+    "message": {
+      "selected": "已选择简历《{title}》。请继续描述要修改的内容，或先贴上 JD。",
+      "ambiguousResume": "有多份简历名称相近，请从下面选择要使用的一份。",
+      "noMatch": "没有找到匹配的简历，请先从左侧列表中选择，或输入完整的简历名称。",
+      "cancelled": "已取消本次生成。",
+      "clarifyInstruction": "用户已确认目标为「{label}」。请只生成这一项的候选修改。"
+    },
+    "error": {
+      "requestFailed": "生成失败，请重试。",
+      "configRequired": "请先在「AI服务商」中配置并分配文本模型。",
+      "authenticationFailed": "模型认证失败，请检查 API Key 与模型配置。",
+      "modelAccessDenied": "当前账号没有该模型的访问权限。",
+      "rateLimited": "请求过于频繁或额度不足，请稍后再试。",
+      "requestTooLarge": "简历或 JD 内容过长，请缩小修改范围。",
+      "modelOrEndpointError": "模型或接口地址不可用，请检查 AI 配置。",
+      "upstreamError": "模型服务暂时不可用，请稍后重试。",
+      "timeout": "生成超时，请重试。",
+      "networkError": "网络连接失败，请检查网络后重试。",
+      "invalidOutput": "模型返回的内容无法解析，请重试。",
+      "invalidRequest": "请求参数不完整，请重新选择简历或缩小范围。",
+      "emptyOutput": "模型没有返回内容，请重试。",
+      "truncatedOutput": "模型输出被截断，请缩小修改范围后重试。",
+      "refused": "模型拒绝处理这段内容，请调整指令后重试。"
     }
   },
   "templates": {

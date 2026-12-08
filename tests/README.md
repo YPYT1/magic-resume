@@ -7,6 +7,32 @@ With `pnpm dev` running, use `pnpm test:list-numbering` (or set
 to verify continuation across plain paragraphs, restarting, undo/redo, reload,
 PDF markers, nested/custom-start lists, soft line breaks, and the mobile menu.
 
+## AI resume assistant (RA-01)
+
+Pure contract, prompt and server tests use fake fetch and need no credentials:
+
+```sh
+pnpm test:assistant
+```
+
+The browser regression needs a dev server and Chromium:
+
+```sh
+pnpm dev --host 127.0.0.1 --port 3000 --strictPort
+TEST_BASE_URL=http://127.0.0.1:3000 pnpm test:assistant-browser
+```
+
+Set `TEST_BROWSER_CHANNEL=chrome` (or `msedge`) to use an installed browser when
+Playwright's bundled Chromium is unavailable. The suite seeds two synthetic
+resumes, intercepts `/api/assistant` with a fake model, and verifies natural
+language resume selection, draft preview, one-step apply/undo, protected fields,
+and the narrow-screen chat/preview switch. It does not call a real model or PDF
+service.
+
+`tests/assistant-e2e.browser.mjs` is the independent RA-01D acceptance suite; it
+covers the full desktop and narrow-screen flows with synthetic data and a fake
+PDF service.
+
 ## Existing Node tests
 
 ```sh

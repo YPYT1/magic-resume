@@ -105,6 +105,8 @@ export interface ExportToPdfOptions {
   onEnd?: () => void;
   successMessage?: string;
   errorMessage?: string;
+  /** Set false to preview the generated PDF without downloading it. */
+  download?: boolean;
 }
 
 const A4_WIDTH_MM = 210;
@@ -562,8 +564,9 @@ export const exportToPdf = async ({
   onStart,
   onEnd,
   successMessage,
-  errorMessage
-}: ExportToPdfOptions) => {
+  errorMessage,
+  download = true
+}: ExportToPdfOptions): Promise<Blob | undefined> => {
   const exportStartTime = performance.now();
   onStart?.();
 
@@ -622,14 +625,17 @@ export const exportToPdf = async ({
     }
 
     const blob = await response.blob();
-    const fileName = `${getSafeFileName(title)}.pdf`;
-    downloadBlob(blob, fileName);
-
-    if (successMessage) toast.success(successMessage);
+    if (download) {
+      const fileName = `${getSafeFileName(title)}.pdf`;
+      downloadBlob(blob, fileName);
+      if (successMessage) toast.success(successMessage);
+    }
     console.log(`Total export took ${performance.now() - exportStartTime}ms`);
+    return blob;
   } catch (error) {
     console.error("Export error:", error);
     if (errorMessage) toast.error(errorMessage);
+    return undefined;
   } finally {
     onEnd?.();
   }
